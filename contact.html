@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optima Apparels | Contact & Wholesale Inquiries</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #111111;         
+            --bg-card: #1c1c1c;         
+            --bg-input: #252525;
+            --text-white: #ffffff;      
+            --text-gray: #a5a5a5;       
+            --accent-blue: #4294C1;     
+            --accent-blue-hover: #33769c;
+            --font-primary: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Header / Navigation Styles --- */
+        .main-header {
+            background-color: rgba(17, 17, 17, 0.95);
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+              .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-image {
+            height: 50px; /* Adjust this number to make your logo bigger or smaller */
+            width: auto;  /* Keeps the logo dimensions perfectly proportional */
+            display: block;
+}
+        
+                .brand-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--text-white);
+        }
+
+        .brand-tagline {
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--accent-blue);
+            margin-top: -3px;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 25px;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-blue);
+        }
+
+        /* --- Page Title Header --- */
+        .page-header {
+            background-color: #161616;
+            border-bottom: 1px solid #222;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Contact Layout --- */
+        .contact-section {
+            padding: 60px 0 80px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .form-container {
+            background-color: var(--bg-card);
+            border: 1px solid #222;
+            padding: 40px;
+            border-radius: 6px;
+        }
+
+        .form-container h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-subtitle {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: var(--text-gray);
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: 1px solid #333;
+            color: var(--text-white);
+            padding: 12px 15px;
+            font-family: var(--font-primary);
+            font-size: 0.95rem;
+            border-radius: 4px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 5px rgba(66, 148, 193, 0.2);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            display: inline-block;
+            width: 100%;
+            background-color: var(--accent-blue);
+            color: var(--text-white);
+            border: none;
+            padding: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-blue-hover);
+            transform: translateY(-1px);
+        }
+
+        .info-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-block {
+            background-color: #161616;
+            border: 1px solid #222;
+            padding: 30px;
+            border-radius: 6px;
+        }
+
+        .info-block h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-block p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .info-block strong {
+            color: var(--text-white);
+        }
+
+        /* --- Footer Styles --- */
+        .main-footer {
+            background-color: #0b0b0b;
+            padding: 40px 0;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .footer-logo .logo-image {
+            height: 40px;
+            width: auto;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- Responsive Layout Adjustments --- */
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links a {
+                margin: 0 10px;
+            }
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .form-container {
+                padding: 25px;
+            }
+            .footer-container {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo-area">
+       <img src="logo1.jpg" alt="Optima Apparels" class="logo-image">
+                </a>
+                <span class="brand-name">OPTIMA
+                <p class="brand-tagline">APPARELS & DISTRIBUTORS</p></span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shirts.html">T-Shirts & Shirts</a>
+                <a href="jeans.html">Jeans</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>GET IN TOUCH</h1>
+            <p>Connect with our distribution network or request volume-based commercial pricing catalogs.</p>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <div class="form-container">
+                    <h2>Commercial Inquiry Form</h2>
+                    <p class="form-subtitle">Fill out the form below, and our distribution manager will reach out within 24-48 business hours.</p>
+                    
+                    <form action="https://formspree.io/f/mwvzkdgo" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Name / Representative</label>
+                            <input type="text" id="name" name="name" class="form-control" required placeholder="John Doe">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" required placeholder="+94 XX XXX XXXX">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control" required placeholder="name@company.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inquiry-type">Business Type</label>
+                            <select id="inquiry-type" name="business_type" class="form-control">
+                                <option value="wholesale">Wholesale Buyer / Retail Shop Owner</option>
+                                <option value="distributor">Regional Distributor Application</option>
+                                <option value="retail">Individual Retail Customer</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message / Order Requirements</label>
+                            <textarea id="message" name="message" class="form-control" required placeholder="Please outline the product quantities or wholesale terms you are inquiring about..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">Submit Form</button>
+                    </form>
+                </div>
+
+                <div class="info-sidebar">
+                    <div class="info-block">
+                        <h3>Distribution Office</h3>
+                        <p><strong>Optima Apparels & Distributors</strong></p>
+                        <p>Western Province, Sri Lanka</p>
+                    </div>
+					
+                    <div class="info-block">
+                        <h3>Wholesale Operations</h3>
+                        <p>Inquiries: <strong>optimaapparelsdistributors@gmail.com</strong></p>
+                        <p>Support: <strong>info@optimadistributors.com</strong></p>
+                    </div>
+                    <div class="info-block">
+                        <h3>Operational Hours</h3>
+                        <p>Monday – Friday: <strong>9:00 AM – 5:00 PM</strong></p>
+                        <p>Saturday: <strong>9:00 AM – 1:00 PM</strong></p>
+                        <p>Sunday: <strong>Closed</strong></p>
+                    </div>
+
+               </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <span class="brand-name">OPTIMA</span>
+                <p>&copy; 2026 Optima Apparels & Distributors. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a> | 
+                <a href="shirts.html">T-Shirts & Shirts</a> | 
+                <a href="jeans.html">Jeans</a> | 
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

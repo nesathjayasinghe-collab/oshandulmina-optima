@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optima Apparels | Premium Jeans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Global Variables & Resets --- */
+        :root {
+            --bg-dark: #111111;         
+            --bg-card: #1c1c1c;         
+            --text-white: #ffffff;      
+            --text-gray: #a5a5a5;       
+            --accent-blue: #4294C1;     
+            --accent-blue-hover: #33769c;
+            --font-primary: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Header / Navigation Styles --- */
+        .main-header {
+            background-color: rgba(17, 17, 17, 0.95);
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+       .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-image {
+            height: 50px; /* Adjust this number to make your logo bigger or smaller */
+            width: auto;  /* Keeps the logo dimensions perfectly proportional */
+            display: block;
+}
+        .brand-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--text-white);
+        }
+
+        .brand-tagline {
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--accent-blue);
+            margin-top: -3px;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 25px;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-blue);
+        }
+
+        /* --- Page Title Header --- */
+        .page-header {
+            background-color: #161616;
+            border-bottom: 1px solid #222;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Product Catalog Layout --- */
+        .catalog-section {
+            padding: 60px 0 80px 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid #222;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        .product-image {
+            position: relative;
+            background-color: #252525;
+            height: 380px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.9);
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-details {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-details h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .product-material {
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .product-desc {
+            font-size: 0.88rem;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .product-action {
+            width: 100%;
+        }
+
+        .btn-catalog {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: transparent;
+            color: var(--text-white);
+            border: 1px solid #333;
+            padding: 10px 0;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .btn-catalog {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        /* --- Footer Styles --- */
+        .main-footer {
+            background-color: #0b0b0b;
+            padding: 40px 0;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo .brand-name {
+            font-size: 1.2rem;
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- Responsive Layout Adjustments --- */
+        @media (max-width: 992px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links a {
+                margin: 0 10px;
+            }
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-container {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo-area">
+                 <img src="logo1.jpg" alt="Optima Apparels" class="logo-image">
+                
+                <span class="brand-name">OPTIMA
+                <p class="brand-tagline">APPARELS & DISTRIBUTORS</p></span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+
+                <a href="shirts.html">T-Shirts & Shirts</a>
+                <a href="jeans.html" class="active">Jeans</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>PREMIUM DENIM JEANS</h1>
+            <p>Crafted with heavy-duty construction and signature comfort-flex stretch weave profiles.</p>
+        </div>
+    </section>
+
+    <section class="catalog-section">
+        <div class="container">
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="7.jpg" alt="Optima Slim Fit Jeans">
+                    </div>
+                    <div class="product-details">
+                        <h2>Slim-Fit Deep Indigo</h2>
+                        <span class="product-material">98% Cotton / 2% Elastane</span>
+                        <p class="product-desc">A tailored, contemporary cut with custom comfort retention mapping. Built with deep authentic indigo wash styling.</p>
+                        <div class="product-action">
+                            <a href="contact.html" class="btn-catalog">Inquire for Wholesale</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="8.jpg" alt="Optima Straight Cut Jeans">
+                    </div>
+                    <div class="product-details">
+                        <h2>Modern Straight Cut</h2>
+                        <span class="product-material">100% Rigid Heavyweight Cotton</span>
+                        <p class="product-desc">Traditional straight profile engineered using raw heavyweight denim. Offers high-durability memory molding over time.</p>
+                        <div class="product-action">
+                            <a href="contact.html" class="btn-catalog">Inquire for Wholesale</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="9.jpg" alt="Optima Black Denim">
+                    </div>
+                    <div class="product-details">
+                        <h2>Matte Black Comfort Stretch</h2>
+                        <span class="product-material">97% Cotton / 3% Spandex</span>
+                        <p class="product-desc">Stay-black dye tech woven with premium elastane cores to handle daily active stress profiles effortlessly.</p>
+                        <div class="product-action">
+                            <a href="contact.html" class="btn-catalog">Inquire for Wholesale</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <span class="brand-name">OPTIMA</span>
+                <p>&copy; 2026 Optima Apparels & Distributors. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a> | 
+               
+                <a href="shirts.html">T-Shirts & Shirts</a> | 
+                <a href="jeans.html">Jeans</a> | 
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

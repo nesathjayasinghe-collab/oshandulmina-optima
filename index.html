@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optima Apparels & Distributors | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Global Variables & Resets --- */
+        :root {
+            --bg-dark: #111111;         /* Deep matte dark background */
+            --bg-card: #1c1c1c;         /* Slightly lighter dark for contrast cards */
+            --text-white: #ffffff;      /* Stark white primary headings */
+            --text-gray: #a5a5a5;       /* Subdued description text */
+            --accent-blue: #4294C1;     /* Signature Steel Blue from your logo */
+            --accent-blue-hover: #33769c;
+            --font-primary: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Header / Navigation Styles --- */
+        .main-header {
+            background-color: rgba(17, 17, 17, 0.95);
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+         .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-image {
+            height: 50px; /* Adjust this number to make your logo bigger or smaller */
+            width: auto;  /* Keeps the logo dimensions perfectly proportional */
+            display: block;
+        }
+
+        .brand-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--text-white);
+        }
+
+        .brand-tagline {
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--accent-blue);
+            margin-top: -3px;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 25px;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-blue);
+        }
+
+        /* --- Hero Section Styles --- */
+         .hero-section {
+    /* The HTML stays the same, but this CSS adds the image behind your text */
+    background: linear-gradient(135deg, rgba(22, 22, 22, 0.5) 0%, rgba(11, 11, 11, 0.4) 100%), 
+                url('hero-bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    position: relative;
+    padding: 100px 0; /* Gives your text and new background room to breathe */
+    border-bottom: 1px solid #222;
+    overflow: hidden;
+}
+}
+
+/* Optional: Add a subtle glowing cyan accent line at the top of the hero to match your buttons */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-blue);
+    opacity: 0.5;
+}
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 35px;
+        }
+
+        /* Buttons Component */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: var(--text-white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-blue-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-white);
+            border: 2px solid var(--text-white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-white);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+
+        /* --- Category Section Styles --- */
+        .categories-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-blue);
+            margin: 10px auto 0 auto;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .category-card {
+            background-color: var(--bg-card);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.9);
+        }
+
+        .category-info {
+            padding: 25px;
+        }
+
+        .category-info h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .category-info p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            height: 45px;
+        }
+
+        .category-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .category-link:hover {
+            color: var(--text-white);
+        }
+
+        /* --- Distribution Banner Styles --- */
+        .distribution-banner {
+            background-color: #161616;
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .banner-container h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .banner-container p {
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            color: var(--text-gray);
+        }
+
+        /* --- Footer Styles --- */
+        .main-footer {
+            background-color: #0b0b0b;
+            padding: 40px 0;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo .brand-name {
+            font-size: 1.2rem;
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links a {
+                margin: 0 10px;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-container {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo-area">
+                  <img src="logo1.jpg" alt="Optima Apparels" class="logo-image">
+                
+                <span class="brand-name">OPTIMA
+                <p class="brand-tagline">APPARELS & DISTRIBUTORS</p></span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+
+                <a href="shirts.html">T-Shirts & Shirts</a>
+                <a href="jeans.html">Jeans</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>PREMIUM GENT'S APPAREL</h1>
+                <p>Engineered for ultimate comfort. Tailored for the modern man. Explore our collections of high-quality essentials, crafted from premium cotton-spandex blends.</p>
+                <div class="hero-buttons">
+                    
+                    <a href="contact.html" class="btn btn-secondary">Wholesale Inquiries</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">OUR COLLECTIONS</h2>
+            <div class="category-grid">
+                
+               
+
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="shirtmain.jpg" alt="Optima Shirts">
+                    </div>
+                    <div class="category-info">
+                        <h3>T-Shirts & Shirts</h3>
+                        <p>Essential everyday tees and casual button-downs.</p>
+                        <a href="shirts.html" class="category-link">View Collection &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="jeansmain.jpg" alt="Optima Jeans">
+                    </div>
+                    <div class="category-info">
+                        <h3>Modern Jeans</h3>
+                        <p>Rugged, high-end denim built with comfort stretch profiles.</p>
+                        <a href="jeans.html" class="category-link">View Collection &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="distribution-banner">
+        <div class="container banner-container">
+            <h2>Partner With Optima</h2>
+            <p>Are you a retailer looking to stock high-quality men's essentials? We provide premium wholesale distribution packages across the region with robust supply lines and flexible tier pricing.</p>
+            <a href="contact.html" class="btn btn-primary">Become a Distributor</a>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <span class="brand-name">OPTIMA</span>
+                <p>&copy; 2026 Optima Apparels & Distributors. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a> | 
+               
+                <a href="shirts.html">T-Shirts & Shirts</a> | 
+                <a href="jeans.html">Jeans</a> | 
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
